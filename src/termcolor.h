@@ -38,8 +38,8 @@
 #endif
 
 
-#include <iostream>
 #include <cstdio>
+#include <iostream>
 
 
 
@@ -448,10 +448,11 @@ namespace termcolor
         inline
         FILE* get_standard_stream(const std::ostream& stream)
         {
-            if (&stream == &std::cout)
+            if (&stream == &std::cout) {
                 return stdout;
-            else if ((&stream == &std::cerr) || (&stream == &std::clog))
+            } else if ((&stream == &std::cerr) || (&stream == &std::clog)) {
                 return stderr;
+            }
 
             return nullptr;
         }
@@ -476,11 +477,12 @@ namespace termcolor
             // if invalid file descriptor is passed. So we need to
             // handle this case gracefully and assume it's not a tty
             // if standard stream is not detected, and 0 is returned.
-            if (!std_stream)
+            if (std_stream == nullptr) {
                 return false;
+            }
 
         #if defined(TERMCOLOR_OS_MACOS) || defined(TERMCOLOR_OS_LINUX)
-            return ::isatty(fileno(std_stream));
+            return static_cast<bool> (::isatty(fileno(std_stream)));
         #elif defined(TERMCOLOR_OS_WINDOWS)
             return ::_isatty(_fileno(std_stream));
         #endif

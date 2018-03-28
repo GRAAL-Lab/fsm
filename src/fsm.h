@@ -8,15 +8,15 @@
 #ifndef SRC_ORTOS_FSM_FSM_H_
 #define SRC_ORTOS_FSM_FSM_H_
 
-#include <string>
 #include <map>
-#include <vector>
 #include <queue>
+#include <string>
+#include <vector>
 
 #include "basecommand.h"
+#include "baseevent.h"
 #include "basestate.h"
 #include "basetransition.h"
-#include "baseevent.h"
 
 namespace fsm
 {

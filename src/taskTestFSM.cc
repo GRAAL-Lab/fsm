@@ -7,9 +7,9 @@
 
 
 #include <chrono>
-#include <thread>
 #include <iostream>
 #include <sstream>
+#include <thread>
 
 #include "fsm.h"
 #include "termcolor.h"
@@ -18,8 +18,7 @@ struct MyContext {
 	int a;
 	double b;
 
-	void DebugPrint(std::string str) {
-		//ortos::DebugConsole::Write(//ortos::LogLevel::info, str.c_str(), "a=%d b=%lf", a, b);
+	void DebugPrint(const std::string &str) {
 		std::cout<<termcolor::cyan<<"MyContext::DebugPrint"<<" | "<<str.c_str()<<" a="<<a<<" b="<<b<<"\n"<<termcolor::reset;
 	}
 };
@@ -31,7 +30,7 @@ namespace MyDebug {
 		warning,
 		error
 	};
-	static void DebugConsole(log_level ll, std::string cl, std::string func, std::string str)
+	static void DebugConsole(const log_level &ll, const std::string &cl, const std::string &func, const std::string &str)
 	{
 		switch (ll) {
 			case info:
@@ -49,7 +48,7 @@ namespace MyDebug {
 		}
 		std::cout<<cl<<"::"<<func<<" | "<<str<<termcolor::reset;
 	}
-}; // MyDebug
+}; // namespace MyDebug
 
 class MyFirstState : public fsm::BaseState {
 public:

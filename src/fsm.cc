@@ -5,9 +5,10 @@
  *      Author: wonder
  */
 
-#include <iostream>
 #include "fsm.h"
 #include "termcolor.h"
+
+#include <iostream>
 
 namespace fsm
 {
@@ -613,5 +614,5 @@ void FSM::SetHooks()
 	stateToExecute_ = runningStateInfo_.stateClassPtr;
 }
 
-}
+} // namespace fsm
 
