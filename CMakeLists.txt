@@ -68,11 +68,11 @@ install(EXPORT fsmConfig DESTINATION share/fsm/cmake)
 export(TARGETS fsm FILE fsmConfig.cmake)
 
 
-if(BUILD_TEST)
+if(BUILD_TESTS)
     # Every library has unit tests, of course
     add_executable(taskTestFSM src/taskTestFSM.cc)
     
     target_link_libraries(taskTestFSM fsm)
     
     add_test(taskTestFSM taskTestFSM)
-endif(BUILD_TEST)
+endif(BUILD_TESTS)
