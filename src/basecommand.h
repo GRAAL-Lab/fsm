@@ -17,14 +17,14 @@ class FSM;
 
 class BaseCommand {
 public:
-	BaseCommand(void) : fsm_(nullptr) {};
+	BaseCommand(void) {};
 	virtual ~BaseCommand(void) {};
 	virtual int32_t Execute(void) = 0;
 
 	virtual int32_t SetFSM(FSM* fsm);
 
 protected:
-	FSM* fsm_;
+	FSM* fsm_ = { nullptr };
 };
 
 } // namespace fsm

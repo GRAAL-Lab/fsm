@@ -143,7 +143,7 @@ private:
 	BaseStateInfo previousStateInfo_;
 	BaseStateInfo runningStateInfo_;
 	BaseStateInfo nextStateInfo_;
-	BaseState* stateToExecute_;
+	BaseState*    stateToExecute_;
 
 	std::map<BaseCommandStateKey, bool>          stateCommandsMap_;
 	std::map<std::string, BaseStateInfo>         stateFunctionsMap_;

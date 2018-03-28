@@ -17,18 +17,18 @@ class FSM;
 
 class BaseState {
 public:
-	BaseState(void) {};
-	virtual ~BaseState(void) {};
-	virtual int32_t OnEntry(void) { return true;};
-	virtual int32_t Begin(void) { return true;};
-	virtual int32_t Execute(void) = 0;
-	virtual int32_t End(void) { return true;};
-	virtual int32_t OnExit(void) { return true;};
+	                BaseState  ( void )     { };
+	virtual         ~BaseState ( void )     { };
+	virtual int32_t OnEntry    ( void )     { return true;};
+	virtual int32_t Begin      ( void )     { return true;};
+	virtual int32_t Execute    ( void )     = 0;
+	virtual int32_t End        ( void )     { return true;};
+	virtual int32_t OnExit     ( void )     { return true;};
 
-	virtual int32_t SetFSM(FSM* fsm);
+	virtual int32_t SetFSM     ( FSM* fsm );
 
 protected:
-	FSM* fsm_ = {nullptr};
+	FSM* fsm_ = { nullptr };
 };
 
 } // namespace fsm

@@ -13,8 +13,9 @@ namespace fsm
 
 int32_t BaseEvent::SetFSM(FSM* fsm) {
 	if (fsm != NULL) {
-		if (fsm_ != NULL)
+		//if (fsm_ != NULL) {
 			//ortos::DebugConsole::Write(//ortos::LogLevel::warning, "BaseEvent::SetFSM", "Overwriting existing fsm! (%p => %p)", fsm, fsm_);
+		//}
 		fsm_ = fsm;
 		return true;
 	}

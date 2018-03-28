@@ -5,7 +5,9 @@
  *      Author: wonder
  */
 
+#include <iostream>
 #include "fsm.h"
+#include "termcolor.h"
 
 namespace fsm
 {
@@ -23,6 +25,7 @@ FSM::~FSM(void)
 int32_t FSM::AddState(std::string stateName, BaseState* stateClassPtr)
 {
 	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, "FSM::AddState", "Adding state \"%s\" (state class pointer %p)", stateName.c_str(), (void*)stateClassPtr);
+	std::cout<<termcolor::green<<"FSM::AddState"<<" | "<<"Adding state "<<stateName.c_str()<<" (state class pointer "<<stateClassPtr<<")\n"<<termcolor::reset;
 
 	if (stateClassPtr == NULL) {
 		//ortos::DebugConsole::Write(//ortos::LogLevel::error, "FSM::AddState", "State \"%s\" impossible to add: null state pointer)", stateName.c_str());
@@ -127,12 +130,17 @@ int32_t FSM::ExecuteState(void)
 {
 	if (stateToExecute_ == NULL) {
 		//ortos::DebugConsole::Write(//ortos::LogLevel::error, "FSM::ExecuteState", "Current running state function hook is NULL! (that shouldn't be possible....maybe you forgot FSM::SetInitState call)");
+		std::cout<<termcolor::red<<"FSM::ExecuteState"<<" | "<<"Current running state function hook is NULL!\n"<<termcolor::reset;
 		return false;
 	}
 
+	std::cout<<"24-1\n";
 	stateToExecute_->Begin();
+	std::cout<<"24-2\n";
 	stateToExecute_->Execute();
+	std::cout<<"24-3\n";
 	stateToExecute_->End();
+	std::cout<<"24-4\n";
 
 	return true;
 }
@@ -145,6 +153,7 @@ int32_t FSM::ExecuteCommand(std::string commandName)
 		commandInfo = commandFunctionsMap_[commandName];
 	} else {
 		//ortos::DebugConsole::Write(//ortos::LogLevel::error, "FSM::ExecuteCommand", "Command \"%s\" not found", commandName.c_str());
+		std::cout<<termcolor::red<<"FSM::ExecuteCommand"<<" | "<<"Command "<<commandName.c_str()<<" not found\n"<<termcolor::reset;
 		return false;
 	}
 
@@ -164,10 +173,12 @@ int32_t FSM::ExecuteCommand(std::string commandName)
 			//ortos::DebugConsole::Write(//ortos::LogLevel::notice, "FSM::ExecuteCommand", "Executing command \"%s\"", commandName.c_str());
 			return (commandInfo.commandClassPtr->Execute());
 		} else {
+			std::cout<<termcolor::red<<"FSM::ExecuteCommand"<<" | "<<"Command "<<commandName.c_str()<<" cannot be used in state"<<runningStateInfo_.stateName.c_str()<<"\n"<<termcolor::reset;
 			//ortos::DebugConsole::Write(//ortos::LogLevel::warning, "FSM::ExecuteCommand", "Command \"%s\" cannot be used in state \"%s\"", commandName.c_str(), runningStateInfo_.stateName.c_str());
 			return false;
 		}
 	} else {
+		std::cout<<termcolor::red<<"FSM::ExecuteCommand"<<" | "<<"Command "<<commandName.c_str()<<" is not associated to state "<<runningStateInfo_.stateName.c_str()<<"\n"<<termcolor::reset;
 		//ortos::DebugConsole::Write(//ortos::LogLevel::error, "FSM::ExecuteCommand", "Command \"%s\" is not associated to state \"%s\"", commandName.c_str(), runningStateInfo_.stateName.c_str());
 		return false;
 	}
@@ -505,9 +516,9 @@ int32_t FSM::GetEventFromQueue(std::string& eventName, int16_t& priority)
 		eventName = eventPriorityKey.eventName;
 		priority = eventPriorityKey.priority;
 		eventQueue_.pop();
-		return true;
+		return true; // TODO: RV_OK
 	} else {
-		return false;
+		return false; // TODO: RV_ERROR_NO_NEW_VALUE
 	}
 }
 
