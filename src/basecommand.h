@@ -17,9 +17,9 @@ class FSM;
 
 class BaseCommand {
 public:
-	BaseCommand(void) {};
-	virtual ~BaseCommand(void) {};
-	virtual int32_t Execute(void) = 0;
+	BaseCommand() = default;
+	virtual ~BaseCommand() = default;
+	virtual int32_t Execute() = 0;
 
 	virtual int32_t SetFSM(FSM* fsm);
 

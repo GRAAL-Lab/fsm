@@ -17,15 +17,15 @@ class FSM;
 
 class BaseEvent {
 public:
-	BaseEvent(void) : fsm_(nullptr) {};
-	virtual ~BaseEvent(void) {};
-	virtual int32_t Execute(void) = 0;
-	virtual int32_t Propagate(void) = 0;
+	BaseEvent() = default;
+	virtual ~BaseEvent() = default;
+	virtual int32_t Execute() = 0;
+	virtual int32_t Propagate() = 0;
 
 	virtual int32_t SetFSM(FSM* fsm);
 
 protected:
-	FSM* fsm_;
+	FSM* fsm_ = { nullptr };
 };
 
 } // namespace fsm

@@ -23,14 +23,14 @@ namespace fsm
 
 class FSM {
 public:
-	FSM(void);
-	~FSM(void);
+	FSM() = default;
+	~FSM() = default;
 
 	int32_t AddState(std::string stateName, BaseState* stateClassPtr);
 	int32_t SetStateCodeNumber(std::string stateName, uint32_t stateCodeNumber);
 	int32_t SetInitState(std::string initStateName);
 	int32_t SetNextState(std::string landingStateName);
-	int32_t ExecuteState(void);
+	int32_t ExecuteState();
 	int32_t ExecuteCommand(std::string commandName);
 	int32_t ExecuteTransition(std::string transitionName);
 
@@ -59,20 +59,20 @@ public:
 	int32_t ClearEventQueue();
 	int32_t GetEventFromQueue(std::string& eventName, int16_t& priority);
 
-	int32_t SwitchState(void);
+	int32_t SwitchState();
 	void FillStateCommandsEnabledMap(std::map<std::string, std::vector<std::string> > &stateCommandsEnabledMap);
 
-	std::string GetPreviousStateName(void);
-	std::string GetCurrentStateName(void);
-	std::string GetNextStateName(void);
-	uint32_t GetCurrentStateCodeNumber(void);
+	std::string GetPreviousStateName();
+	std::string GetCurrentStateName();
+	std::string GetNextStateName();
+	uint32_t GetCurrentStateCodeNumber();
 
 private:
-	void SetHooks(void);
+	void SetHooks();
 
 	struct BaseCommandStateKey {
-		std::string stateName;
-		std::string commandName;
+		std::string stateName = { "" };
+		std::string commandName = { "" };
 
 		bool operator<(const BaseCommandStateKey& rhs) const {
 			return ((stateName < rhs.stateName) || ((stateName == rhs.stateName) && (commandName < rhs.commandName)));
@@ -80,15 +80,11 @@ private:
 	};
 
 	struct BaseStateInfo {
-		BaseState* stateClassPtr;
-		std::string stateName;
-		uint32_t stateCodeNumber;
+		BaseState* stateClassPtr = { nullptr };
+		std::string stateName = { "unknown" };
+		uint32_t stateCodeNumber = { 0 };
 
-		BaseStateInfo(void) {
-			stateClassPtr = NULL;
-			stateCodeNumber = 0;
-			stateName = "unknown";
-		}
+		BaseStateInfo() = default;
 
 		bool operator!=(const BaseStateInfo& rhs) const {
 			return (stateName != rhs.stateName);
@@ -96,35 +92,29 @@ private:
 	};
 
 	struct BaseCommandInfo {
-		BaseCommand* commandClassPtr;
-		std::string commandName;
+		BaseCommand* commandClassPtr = { nullptr };
+		std::string commandName = { "" };
 
-		BaseCommandInfo(void) {
-			commandClassPtr = NULL;
-		}
+		BaseCommandInfo() = default;
 	};
 
 	struct BaseTransitionInfo {
-		BaseTransition* transitionFunctionClassPtr;
-		std::string transitionFunctionName;
+		BaseTransition* transitionFunctionClassPtr = { nullptr };
+		std::string transitionFunctionName = { "" };
 
-		BaseTransitionInfo(void) {
-			transitionFunctionClassPtr = NULL;
-		}
+		BaseTransitionInfo() = default;
 	};
 
 	struct BaseEventInfo {
-		BaseEvent* eventClassPtr;
-		std::string eventName;
+		BaseEvent* eventClassPtr = { nullptr };
+		std::string eventName = { "" };
 
-		BaseEventInfo(void) {
-			eventClassPtr = NULL;
-		}
+		BaseEventInfo() = default;
 	};
 
 	struct BaseTransitionsMapKey {
-		std::string startingStateName;
-		std::string landingStateName;
+		std::string startingStateName = { "" };
+		std::string landingStateName = { "" };
 
 		bool operator<(const BaseTransitionsMapKey& rhs) const {
 			return ((startingStateName < rhs.startingStateName) || ((startingStateName == rhs.startingStateName) && (landingStateName < rhs.landingStateName)));
@@ -132,8 +122,8 @@ private:
 	};
 
 	struct BaseEventPriorityKey {
-		std::string eventName;
-		int16_t priority;
+		std::string eventName = { "" };
+		int16_t priority = { 0 };
 
 		bool operator<(const BaseEventPriorityKey& rhs) const {
 			return (priority < rhs.priority);
@@ -143,7 +133,7 @@ private:
 	BaseStateInfo previousStateInfo_;
 	BaseStateInfo runningStateInfo_;
 	BaseStateInfo nextStateInfo_;
-	BaseState*    stateToExecute_;
+	BaseState*    stateToExecute_ = { nullptr };
 
 	std::map<BaseCommandStateKey, bool>          stateCommandsMap_;
 	std::map<std::string, BaseStateInfo>         stateFunctionsMap_;

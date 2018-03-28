@@ -17,14 +17,14 @@ class FSM;
 
 class BaseTransition {
 public:
-	BaseTransition(void) : fsm_(nullptr) {};
-	virtual ~BaseTransition(void) {};
-	virtual int32_t Execute(void) = 0;
+	BaseTransition() = default;
+	virtual ~BaseTransition() = default;
+	virtual int32_t Execute() = 0;
 
 	virtual int32_t SetFSM(FSM* fsm);
 
 protected:
-	FSM* fsm_;
+	FSM* fsm_ = { nullptr };
 };
 
 } // namespace fsm

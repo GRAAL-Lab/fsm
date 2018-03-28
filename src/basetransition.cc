@@ -12,9 +12,10 @@ namespace fsm
 {
 
 int32_t BaseTransition::SetFSM(FSM* fsm) {
-	if (fsm != NULL) {
-		if (fsm_ != NULL)
-			//ortos::DebugConsole::Write(//ortos::LogLevel::warning, "BaseTransition::SetFSM", "Overwriting existing fsm! (%p => %p)", fsm, fsm_);
+	if (fsm != nullptr) {
+		//if (fsm_ != nullptr) {
+		//	ortos::DebugConsole::Write(//ortos::LogLevel::warning, "BaseTransition::SetFSM", "Overwriting existing fsm! (%p => %p)", fsm, fsm_);
+		//}
 		fsm_ = fsm;
 		return true;
 	}

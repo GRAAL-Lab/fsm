@@ -9,8 +9,10 @@
 #include <chrono>
 #include <thread>
 #include <iostream>
+#include <sstream>
 
 #include "fsm.h"
+#include "termcolor.h"
 
 struct MyContext {
 	int a;
@@ -18,62 +20,85 @@ struct MyContext {
 
 	void DebugPrint(std::string str) {
 		//ortos::DebugConsole::Write(//ortos::LogLevel::info, str.c_str(), "a=%d b=%lf", a, b);
+		std::cout<<termcolor::cyan<<"MyContext::DebugPrint"<<" | "<<str.c_str()<<" a="<<a<<" b="<<b<<"\n"<<termcolor::reset;
 	}
 };
+
+namespace MyDebug {
+	enum log_level {
+		info,
+		verbose,
+		warning,
+		error
+	};
+	static void DebugConsole(log_level ll, std::string cl, std::string func, std::string str)
+	{
+		switch (ll) {
+			case info:
+			std::cout<<termcolor::cyan;
+			break;
+			case verbose:
+			std::cout<<termcolor::green;
+			break;
+			case warning:
+			std::cout<<termcolor::yellow;
+			break;
+			case error:
+			std::cout<<termcolor::red;
+			break;
+		}
+		std::cout<<cl<<"::"<<func<<" | "<<str<<termcolor::reset;
+	}
+}; // MyDebug
 
 class MyFirstState : public fsm::BaseState {
 public:
-	MyFirstState(void);
-	virtual ~MyFirstState(void);
-	virtual int32_t OnEntry(void);
-	virtual int32_t Begin(void);
-	virtual int32_t Execute(void);
-	virtual int32_t End(void);
-	virtual int32_t OnExit(void);
+	MyFirstState();
+	~MyFirstState() override;
+	int32_t OnEntry() override;
+	int32_t Begin() override;
+	int32_t Execute() override;
+	int32_t End() override;
+	int32_t OnExit() override;
 
 	virtual void SetContext(MyContext* context);
 protected:
-	std::string stateName_;
-	MyContext* context_;
+	std::string stateName_ = { "MyFirstState" };
+	MyContext* context_ = { nullptr };
 };
 
-MyFirstState::MyFirstState() : context_(NULL) {
-	stateName_ = "MyFirstState";
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, stateName_.c_str(), "::MyFirstState");
+MyFirstState::MyFirstState() {
+	MyDebug::DebugConsole(MyDebug::info, "MyFirstState", "MyFirstState", "\n");
 }
 
 MyFirstState::~MyFirstState() {
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, stateName_.c_str(), "::~MyFirstState");
+	MyDebug::DebugConsole(MyDebug::info, "MyFirstState", "~MyFirstState", "\n");
 }
 
-int32_t MyFirstState::OnEntry(void) {
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, stateName_.c_str(), "::OnEntry");
+int32_t MyFirstState::OnEntry() {
+	MyDebug::DebugConsole(MyDebug::info, "MyFirstState", "OnEntry", "\n");
 
 	return true;
 }
 
-int32_t MyFirstState::Begin(void) {
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, stateName_.c_str(), "::Begin");
+int32_t MyFirstState::Begin() {
+	MyDebug::DebugConsole(MyDebug::info, "MyFirstState", "Begin", "\n");
 
 	return true;
 }
 
-int32_t MyFirstState::Execute(void) {
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, stateName_.c_str(), "::Execute");
-	std::cout<<"S1-1\n";
+int32_t MyFirstState::Execute() {
+	std::stringstream ss;
+	ss<<stateName_<<"\n";
+	MyDebug::DebugConsole(MyDebug::info, "MyFirstState", "Execute", ss.str());
+
 	context_->a += 1;
 	context_->DebugPrint(stateName_);
-	std::cout<<"S1-2\n";
 
-	if (fsm_ == nullptr) {
-		std::cout<<"S1-2-1\n";
-	}
 	if (fsm_->GetCurrentStateName() == "S1" ) {
 		//ortos::DebugConsole::Write(//ortos::LogLevel::notice, "MyFirstState::Execute", "Before SetNextSTate S2");
-		std::cout<<"S1-3\n";
 		fsm_->SetNextState("S2");
 	} else {
-		std::cout<<"S1-4\n";
 		//ortos::DebugConsole::Write(//ortos::LogLevel::notice, "MyFirstState::Execute", "Before SetNextSTate S3");
 		fsm_->SetNextState("S3");
 	}
@@ -81,14 +106,18 @@ int32_t MyFirstState::Execute(void) {
 	return true;
 }
 
-int32_t MyFirstState::End(void) {
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, stateName_.c_str(), "::End");
+int32_t MyFirstState::End() {
+	std::stringstream ss;
+	ss<<stateName_<<"\n";
+	MyDebug::DebugConsole(MyDebug::info, "MyFirstState", "End", ss.str());
 
 	return true;
 }
 
-int32_t MyFirstState::OnExit(void) {
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, stateName_.c_str(), "::OnExit");
+int32_t MyFirstState::OnExit() {
+	std::stringstream ss;
+	ss<<stateName_<<"\n";
+	MyDebug::DebugConsole(MyDebug::info, "MyFirstState", "OnExit", ss.str());
 
 	return true;
 }
@@ -99,58 +128,65 @@ void MyFirstState::SetContext(MyContext* context) {
 
 class MySecondState : public MyFirstState {
 public:
-	MySecondState(void);
-	virtual ~MySecondState(void);
+	MySecondState();
+	~MySecondState() override;
 };
 
-MySecondState::MySecondState(void) {
+MySecondState::MySecondState() {
 	stateName_ = "MySecondState";
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, stateName_.c_str(), "::MySecondState");
+	MyDebug::DebugConsole(MyDebug::info, "MySecondState", "MySecondState", "\n");
 }
 
-MySecondState::~MySecondState(void) {
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, stateName_.c_str(), "::~MySecondState");
+MySecondState::~MySecondState() {
+	MyDebug::DebugConsole(MyDebug::info, "MySecondState", "~MySecondState", "\n");
 }
 
 class MyThirdState : public fsm::BaseState {
 public:
-	MyThirdState(void);
-	virtual ~MyThirdState(void);
-	virtual int32_t OnEntry(void);
-	virtual int32_t Begin(void);
-	virtual int32_t Execute(void);
-	virtual int32_t End(void);
-	virtual int32_t OnExit(void);
+	MyThirdState();
+	~MyThirdState() override;
+	int32_t OnEntry() override;
+	int32_t Begin() override;
+	int32_t Execute() override;
+	int32_t End() override;
+	int32_t OnExit() override;
 
 	virtual void SetContext(MyContext* context);
 protected:
-	std::string stateName_;
-	MyContext* context_;
+	std::string stateName_ = { "MyThirdState" };
+	MyContext* context_ = { nullptr };
 };
 
-MyThirdState::MyThirdState(void) : context_(NULL) {
-	stateName_ = "MyThirdState";
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, stateName_.c_str(), "::MyThirdState");
+MyThirdState::MyThirdState() {
+	//stateName_ = "MyThirdState";
+	MyDebug::DebugConsole(MyDebug::info, "MyThirdState", "MyThirdState", "\n");
 }
 
-MyThirdState::~MyThirdState(void) {
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, stateName_.c_str(), "::~MyThirdState");
+MyThirdState::~MyThirdState() {
+	MyDebug::DebugConsole(MyDebug::info, "MyThirdState", "~MyThirdState", "\n");
 }
 
-int32_t MyThirdState::OnEntry(void) {
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, stateName_.c_str(), "::OnEntry");
+int32_t MyThirdState::OnEntry() {
+	std::stringstream ss;
+	ss<<stateName_<<"\n";
+	MyDebug::DebugConsole(MyDebug::info, "MyThirdState", "OnEntry", ss.str());
 
 	return true;
 }
 
-int32_t MyThirdState::Begin(void) {
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, stateName_.c_str(), "::Begin");
+int32_t MyThirdState::Begin() {
+	std::stringstream ss;
+	ss<<stateName_<<"\n";
+	MyDebug::DebugConsole(MyDebug::info, "MyThirdState", "Begin", ss.str());
 
 	return true;
 }
 
-int32_t MyThirdState::Execute(void) {
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, stateName_.c_str(), "::Execute");
+int32_t MyThirdState::Execute() {
+	std::stringstream ss;
+	ss<<stateName_<<"\n";
+	MyDebug::DebugConsole(MyDebug::info, "MyThirdState", "Execute", ss.str());
+
 	context_->b = context_->a / 2.0;
 	context_->DebugPrint(stateName_);
 
@@ -164,14 +200,18 @@ int32_t MyThirdState::Execute(void) {
 	return true;
 }
 
-int32_t MyThirdState::End(void) {
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, stateName_.c_str(), "::End");
+int32_t MyThirdState::End() {
+	std::stringstream ss;
+	ss<<stateName_<<"\n";
+	MyDebug::DebugConsole(MyDebug::info, "MyThirdState", "End", ss.str());
 
 	return true;
 }
 
-int32_t MyThirdState::OnExit(void) {
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, stateName_.c_str(), "::OnExit");
+int32_t MyThirdState::OnExit() {
+	std::stringstream ss;
+	ss<<stateName_<<"\n";
+	MyDebug::DebugConsole(MyDebug::info, "MyThirdState", "OnExit", ss.str());
 
 	return true;
 }
@@ -182,31 +222,34 @@ void MyThirdState::SetContext(MyContext* context) {
 
 class MyFirstCommand : public fsm::BaseCommand {
 public:
-	MyFirstCommand(void);
-	virtual ~MyFirstCommand(void);
+	MyFirstCommand();
+	~MyFirstCommand() override;
 
-	virtual int32_t Execute(void);
+	int32_t Execute() override;
 
 	virtual void SetContext(MyContext* context);
 
 protected:
-	std::string commandName_;
-	MyContext* context_;
+	std::string commandName_ = { "MyFirstCommand" };
+	MyContext* context_ = { nullptr };
 };
 
-MyFirstCommand::MyFirstCommand(void) : context_(NULL) {
-	commandName_ = "MyFirstCommand";
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, commandName_.c_str(), "::MyFirstCommand");
+MyFirstCommand::MyFirstCommand() {
+	MyDebug::DebugConsole(MyDebug::info, "MyFirstCommand", "MyFirstCommand", "\n");
 }
 
-MyFirstCommand::~MyFirstCommand(void) {
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, commandName_.c_str(), "::~MyFirstCommand");
+MyFirstCommand::~MyFirstCommand() {
+	MyDebug::DebugConsole(MyDebug::info, "MyFirstCommand", "~MyFirstCommand", "\n");
 }
 
-int32_t MyFirstCommand::Execute(void) {
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, commandName_.c_str(), "::Execute");
+int32_t MyFirstCommand::Execute() {
+	std::stringstream ss;
+	ss<<commandName_<<"\n";
+	MyDebug::DebugConsole(MyDebug::info, "MyFirstCommand", "Execute", ss.str());
+
 	context_->a = 0;
 	context_->DebugPrint(commandName_);
+
 	return true;
 }
 
@@ -216,29 +259,33 @@ void MyFirstCommand::SetContext(MyContext* context) {
 
 class MyFirstTransition : public fsm::BaseTransition {
 public:
-	MyFirstTransition(void);
-	virtual ~MyFirstTransition(void);
+	MyFirstTransition();
+	~MyFirstTransition() override;
 
-	virtual int32_t Execute(void);
+	int32_t Execute() override;
 
 	virtual void SetContext(MyContext* context);
 
 protected:
-	std::string transitionName_;
-	MyContext* context_;
+	std::string transitionName_ = { "MyFirstTransition" };
+	MyContext* context_ = { nullptr };
 };
 
-MyFirstTransition::MyFirstTransition(void) : context_(NULL) {
-	transitionName_ = "MyFirstTransition";
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, transitionName_.c_str(), "::MyFirstTransition");
+MyFirstTransition::MyFirstTransition() {
+	std::stringstream ss;
+	ss<<transitionName_<<"\n";
+	MyDebug::DebugConsole(MyDebug::info, "MyFirstTransition", "MyFirstTransition", ss.str());
 }
 
-MyFirstTransition::~MyFirstTransition(void) {
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, transitionName_.c_str(), "::~MyFirstTransition");
+MyFirstTransition::~MyFirstTransition() {
+	MyDebug::DebugConsole(MyDebug::info, "MyFirstTransition", "~MyFirstTransition", "\n");
 }
 
-int32_t MyFirstTransition::Execute(void) {
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, transitionName_.c_str(), "::Execute");
+int32_t MyFirstTransition::Execute() {
+	std::stringstream ss;
+	ss<<transitionName_<<"\n";
+	MyDebug::DebugConsole(MyDebug::info, "MyFirstTransition", "Execute", ss.str());
+
 	context_->a = 0;
 	context_->DebugPrint(transitionName_);
 	return true;
@@ -250,39 +297,45 @@ void MyFirstTransition::SetContext(MyContext* context) {
 
 class MyFirstEvent : public fsm::BaseEvent {
 public:
-	MyFirstEvent(void);
-	virtual ~MyFirstEvent(void);
+	MyFirstEvent();
+	~MyFirstEvent() override;
 
-	virtual int32_t Execute(void);
-	virtual int32_t Propagate(void);
+	int32_t Execute() override;
+	int32_t Propagate() override;
 
 	virtual void SetContext(MyContext* context);
 
 protected:
-	std::string eventName_;
-	MyContext* context_;
+	std::string eventName_ = { "MyFirstEvent" };
+	MyContext* context_ = { nullptr };
 };
 
-MyFirstEvent::MyFirstEvent(void) : context_(NULL) {
-	eventName_ = "MyFirstEvent";
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, eventName_.c_str(), "::MyFirstEvent");
+MyFirstEvent::MyFirstEvent() {
+	std::stringstream ss;
+	ss<<eventName_<<"\n";
+	MyDebug::DebugConsole(MyDebug::info, "MyFirstEvent", "MyFirstEvent", ss.str());
 }
 
-MyFirstEvent::~MyFirstEvent(void) {
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, eventName_.c_str(), "::~MyFirstEvent");
+MyFirstEvent::~MyFirstEvent() {
+	MyDebug::DebugConsole(MyDebug::info, "MyFirstEvent", "~MyFirstEvent", "\n");
 }
 
-int32_t MyFirstEvent::Execute(void) {
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, eventName_.c_str(), "::Execute");
+int32_t MyFirstEvent::Execute() {
+	std::stringstream ss;
+	ss<<eventName_<<"\n";
+	MyDebug::DebugConsole(MyDebug::info, "MyFirstEvent", "Execute", ss.str());
 
 	fsm_->SetNextState("S1");
 
 	context_->DebugPrint(eventName_);
+
 	return true;
 }
 
-int32_t MyFirstEvent::Propagate(void) {
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, eventName_.c_str(), "::Propagate");
+int32_t MyFirstEvent::Propagate() {
+	std::stringstream ss;
+	ss<<eventName_<<"\n";
+	MyDebug::DebugConsole(MyDebug::info, "MyFirstEvent", "Propagate", ss.str());
 
 	return true;
 }
@@ -293,37 +346,43 @@ void MyFirstEvent::SetContext(MyContext* context) {
 
 class MySecondEvent : public fsm::BaseEvent {
 public:
-	MySecondEvent(void);
-	virtual ~MySecondEvent(void);
+	MySecondEvent();
+	~MySecondEvent() override;
 
-	virtual int32_t Execute(void);
-	virtual int32_t Propagate(void);
+	int32_t Execute() override;
+	int32_t Propagate() override;
 
 	virtual void SetContext(MyContext* context);
 
 protected:
-	std::string eventName_;
-	MyContext* context_;
+	std::string eventName_ = { "MySecondEvent" };
+	MyContext* context_ = { nullptr };
 };
 
-MySecondEvent::MySecondEvent(void) : context_(NULL) {
-	eventName_ = "MySecondEvent";
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, eventName_.c_str(), "::MySecondEvent");
+MySecondEvent::MySecondEvent() {
+	std::stringstream ss;
+	ss<<eventName_<<"\n";
+	MyDebug::DebugConsole(MyDebug::info, "MySecondEvent", "MySecondEvent", ss.str());
 }
 
-MySecondEvent::~MySecondEvent(void) {
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, eventName_.c_str(), "::~MySecondEvent");
+MySecondEvent::~MySecondEvent() {
+	MyDebug::DebugConsole(MyDebug::info, "MySecondEvent", "~MySecondEvent", "\n");
 }
 
-int32_t MySecondEvent::Execute(void) {
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, eventName_.c_str(), "::Execute");
+int32_t MySecondEvent::Execute() {
+	std::stringstream ss;
+	ss<<eventName_<<"\n";
+	MyDebug::DebugConsole(MyDebug::info, "MySecondEvent", "Execute", ss.str());
+
 	context_->a = 0;
 	context_->DebugPrint(eventName_);
 	return true;
 }
 
-int32_t MySecondEvent::Propagate(void) {
-	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, eventName_.c_str(), "::Propagate");
+int32_t MySecondEvent::Propagate() {
+	std::stringstream ss;
+	ss<<eventName_<<"\n";
+	MyDebug::DebugConsole(MyDebug::info, "MySecondEvent", "Propagate", ss.str());
 
 	return true;
 }
@@ -345,15 +404,11 @@ int main (int argc, char *argv[]) {
 		//task->Exit();
 	//}
 
-	std::cout<<"1\n";
-
 	MyFirstState s1;
 	MySecondState s2;
 	MyThirdState s3;
-	std::cout<<"2\n";
 
 	MyFirstCommand cmd1;
-	std::cout<<"3\n";
 
 	MyFirstTransition tr1;
 
@@ -361,81 +416,62 @@ int main (int argc, char *argv[]) {
 	MyFirstEvent e2;
 	MyFirstEvent e3;
 	MySecondEvent e4;
-	std::cout<<"4\n";
 
 	fsm::FSM fsm;
 	MyContext context;
-	std::cout<<"5\n";
 
 	s1.SetFSM(&fsm);
 	s2.SetFSM(&fsm);
 	s3.SetFSM(&fsm);
-	std::cout<<"6\n";
 
 	e1.SetFSM(&fsm);
 	e2.SetFSM(&fsm);
 	e3.SetFSM(&fsm);
 	e4.SetFSM(&fsm);
-	std::cout<<"7\n";
 
 	tr1.SetFSM(&fsm);
-	std::cout<<"8\n";
 
 	cmd1.SetFSM(&fsm);
-	std::cout<<"9\n";
 
 	s1.SetContext(&context);
 	s2.SetContext(&context);
 	s3.SetContext(&context);
-	std::cout<<"10\n";
 
 	e1.SetContext(&context);
 	e2.SetContext(&context);
 	e3.SetContext(&context);
 	e4.SetContext(&context);
-	std::cout<<"11\n";
 
 	tr1.SetContext(&context);
-	std::cout<<"12\n";
 
 	cmd1.SetContext(&context);
-	std::cout<<"13\n";
 
 	fsm.AddState("S1", &s1);
 	fsm.AddState("S2", &s2);
 	fsm.AddState("S3", &s3);
-	std::cout<<"14\n";
 
 	fsm.AddCommand("CMD1", &cmd1);
-	std::cout<<"15\n";
 
 	fsm.AddTransitionFunction("T1", &tr1);
-	std::cout<<"16\n";
 
 	fsm.AddEvent("E1", &e1);
 	fsm.AddEvent("E2", &e2);
 	fsm.AddEvent("E3", &e3);
 	fsm.AddEvent("E4", &e4);
-	std::cout<<"17\n";
 
 	fsm.EnableTransition("S1", "S2", true);
 	fsm.EnableTransition("S2", "S3", true);
 	fsm.EnableTransition("S3", "S1", true);
-	std::cout<<"18\n";
 
 	fsm.EnableTransition("S1", "S3", false);
 	fsm.EnableTransition("S2", "S1", false);
 	fsm.EnableTransition("S3", "S2", false);
-	std::cout<<"19\n";
 
 	fsm.EnableCommandInState("S3", "CMD1", true);
-	std::cout<<"20\n";
 
 	fsm.SetTransitionFunction("S3", "S1", "T1");
-	std::cout<<"21\n";
 
 	fsm.SetInitState("S1");
-	std::cout<<"22\n";
 
 	//ortos::xcom::XCOMInterface* xcom = //ortos::xcom::XCOMInterface::GetInstance();
 
@@ -447,15 +483,12 @@ int main (int argc, char *argv[]) {
 		//ortos::DebugConsole::Write(//ortos::LogLevel::notice, "task", "loop %d (%d)", loop, loop%4);
 
 		//ortos::DebugConsole::Write(//ortos::LogLevel::notice, "task", "Before execute command");
-	std::cout<<"23\n";
 
 		fsm.ExecuteCommand("CMD1");
-	std::cout<<"24\n";
 
 		//ortos::DebugConsole::Write(//ortos::LogLevel::notice, "task", "Before execute state");
 
 		fsm.ExecuteState();
-	std::cout<<"25\n";
 
 		//ortos::DebugConsole::Write(//ortos::LogLevel::notice, "task", "Before Process Event Queue");
 

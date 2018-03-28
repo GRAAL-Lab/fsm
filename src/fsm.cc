@@ -12,22 +12,22 @@
 namespace fsm
 {
 
-FSM::FSM(void)
-{
-	stateToExecute_ = NULL;
-}
+//FSM::FSM(void)
+//{
+//	stateToExecute_ = NULL;
+//}
 
-FSM::~FSM(void)
-{
-
-}
+//FSM::~FSM(void)
+//{
+//
+//}
 
 int32_t FSM::AddState(std::string stateName, BaseState* stateClassPtr)
 {
 	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, "FSM::AddState", "Adding state \"%s\" (state class pointer %p)", stateName.c_str(), (void*)stateClassPtr);
 	std::cout<<termcolor::green<<"FSM::AddState"<<" | "<<"Adding state "<<stateName.c_str()<<" (state class pointer "<<stateClassPtr<<")\n"<<termcolor::reset;
 
-	if (stateClassPtr == NULL) {
+	if (stateClassPtr == nullptr) {
 		//ortos::DebugConsole::Write(//ortos::LogLevel::error, "FSM::AddState", "State \"%s\" impossible to add: null state pointer)", stateName.c_str());
 		return false;
 	}
@@ -126,21 +126,17 @@ int32_t FSM::SetNextState(std::string landingStateName)
 	return false;
 }
 
-int32_t FSM::ExecuteState(void)
+int32_t FSM::ExecuteState()
 {
-	if (stateToExecute_ == NULL) {
+	if (stateToExecute_ == nullptr) {
 		//ortos::DebugConsole::Write(//ortos::LogLevel::error, "FSM::ExecuteState", "Current running state function hook is NULL! (that shouldn't be possible....maybe you forgot FSM::SetInitState call)");
 		std::cout<<termcolor::red<<"FSM::ExecuteState"<<" | "<<"Current running state function hook is NULL!\n"<<termcolor::reset;
 		return false;
 	}
 
-	std::cout<<"24-1\n";
 	stateToExecute_->Begin();
-	std::cout<<"24-2\n";
 	stateToExecute_->Execute();
-	std::cout<<"24-3\n";
 	stateToExecute_->End();
-	std::cout<<"24-4\n";
 
 	return true;
 }
@@ -166,7 +162,7 @@ int32_t FSM::ExecuteCommand(std::string commandName)
 		// command exists and the mapping with the state as well
 		allowed = stateCommandsMap_[key];
 		if (allowed == true) {
-			if (commandInfo.commandClassPtr == NULL) {
+			if (commandInfo.commandClassPtr == nullptr) {
 				//ortos::DebugConsole::Write(//ortos::LogLevel::error, "FSM::ExecuteCommand", "Command class hook is null! (that shouldn't be possible....)");
 				return false;
 			}
@@ -195,7 +191,7 @@ int32_t FSM::ExecuteTransition(std::string transitionName)
 		return false;
 	}
 
-	if (transitionInfo.transitionFunctionClassPtr == NULL) {
+	if (transitionInfo.transitionFunctionClassPtr == nullptr) {
 		//ortos::DebugConsole::Write(//ortos::LogLevel::error, "FSM::ExecuteTransition", "Transition class hook is null! (that shouldn't be possible....)");
 		return false;
 	}
@@ -522,7 +518,7 @@ int32_t FSM::GetEventFromQueue(std::string& eventName, int16_t& priority)
 	}
 }
 
-int32_t FSM::SwitchState(void)
+int32_t FSM::SwitchState()
 {
 	int32_t ret;
 
@@ -530,7 +526,7 @@ int32_t FSM::SwitchState(void)
 	if (nextStateInfo_ != runningStateInfo_) {
 		//ortos::DebugConsole::Write(//ortos::LogLevel::notice, "FSM::SwitchState", "%s->%s",runningStateInfo_.stateName.c_str(), nextStateInfo_.stateName.c_str());
 
-		if (runningStateInfo_.stateClassPtr != NULL) {
+		if (runningStateInfo_.stateClassPtr != nullptr) {
 			ret = (runningStateInfo_.stateClassPtr->OnExit());
 
 			if (ret != true) { ///TODO
@@ -551,7 +547,7 @@ int32_t FSM::SwitchState(void)
 
 		//TODO in caso di fallimento effettuare cmq lo switch o abortire tutto?
 		//and the onEntryFunction of the new state
-		if (nextStateInfo_.stateClassPtr == NULL) {
+		if (nextStateInfo_.stateClassPtr == nullptr) {
 			//ortos::DebugConsole::Write(//ortos::LogLevel::error, "FSM::SwitchState", "Next state user class pointer is NULL! ");
 			return false;
 		}
@@ -589,30 +585,30 @@ void FSM::FillStateCommandsEnabledMap(std::map<std::string, std::vector<std::str
 	}
 }
 
-std::string FSM::GetPreviousStateName(void)
+std::string FSM::GetPreviousStateName()
 {
 	return previousStateInfo_.stateName;
 
 }
 
-std::string FSM::GetCurrentStateName(void)
+std::string FSM::GetCurrentStateName()
 {
 	return runningStateInfo_.stateName;
 
 }
 
-std::string FSM::GetNextStateName(void)
+std::string FSM::GetNextStateName()
 {
 	return nextStateInfo_.stateName;
 
 }
 
-uint32_t FSM::GetCurrentStateCodeNumber(void)
+uint32_t FSM::GetCurrentStateCodeNumber()
 {
 	return runningStateInfo_.stateCodeNumber;
 }
 
-void FSM::SetHooks(void)
+void FSM::SetHooks()
 {
 	stateToExecute_ = runningStateInfo_.stateClassPtr;
 }

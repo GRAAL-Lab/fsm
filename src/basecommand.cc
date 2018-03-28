@@ -12,8 +12,8 @@ namespace fsm
 {
 
 int32_t BaseCommand::SetFSM(FSM* fsm) {
-	if (fsm != NULL) {
-		//if (fsm_ != NULL) {
+	if (fsm != nullptr) {
+		//if (fsm_ != nullptr) {
 			//ortos::DebugConsole::Write(//ortos::LogLevel::warning, "BaseCommand::SetFSM", "Overwriting existing fsm! (%p => %p)", fsm, fsm_);
 		//}
 		fsm_ = fsm;
