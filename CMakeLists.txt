@@ -11,6 +11,7 @@ if(NOT CMAKE_CXX_STANDARD)
   set(CMAKE_CXX_STANDARD 14)
 endif()
 
+option (BUILD_TEST "Build FSM test suite" OFF)
 
 # Define library. Only source files here!
 project(fsm_project VERSION 0.1 LANGUAGES CXX)
