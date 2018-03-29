@@ -34,7 +34,7 @@ set_target_properties(fsm PROPERTIES LINKER_LANGUAGE CXX)
 # paths.
 target_include_directories(fsm PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-   # $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include/rml>
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include/fsm>
     $<INSTALL_INTERFACE:include>
     PRIVATE src)
 
@@ -70,7 +70,7 @@ export(TARGETS fsm FILE fsmConfig.cmake)
 
 if(BUILD_TESTS)
     # Every library has unit tests, of course
-    add_executable(taskTestFSM src/taskTestFSM.cc)
+    add_executable(taskTestFSM test/taskTestFSM.cc)
     
     target_link_libraries(taskTestFSM fsm)
     
