@@ -24,7 +24,7 @@ namespace fsm
 class FSM {
 public:
 	FSM() = default;
-	~FSM() = default;
+	~FSM() = default; 
 
 	int32_t AddState(std::string stateName, BaseState* stateClassPtr);
 	int32_t SetStateCodeNumber(std::string stateName, uint32_t stateCodeNumber);
