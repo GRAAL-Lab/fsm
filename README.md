@@ -1,4 +1,4 @@
-[comment]: //!\mainpage Main Page
+[comment]: //!\mainpage "ReadMe"
 
 # FSM
 Finite state machine library.
