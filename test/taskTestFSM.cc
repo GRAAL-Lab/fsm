@@ -426,7 +426,6 @@ static const int32_t TIME_TO_WAIT = 1000L;
 static const int32_t LOOPS = 8L;
 
 int main (/* int argc, char *argv[] */) {
-	int ret;
 
 	MyFirstState s1;
 	MySecondState s2;

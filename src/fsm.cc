@@ -139,16 +139,16 @@ retval FSM::ExecuteCommand(const std::string &commandName)
 		commandInfo = commandFunctionsMap_[commandName];
 	} else {
 		//ortos::DebugConsole::Write(//ortos::LogLevel::error, "FSM::ExecuteCommand", "Command \"%s\" not found", commandName.c_str());
-		std::cout<<termcolor::red<<"FSM::ExecuteCommand"<<" | "<<"Command "<<commandName.c_str()<<" not found\n"<<termcolor::reset;
+		//std::cout<<termcolor::red<<"FSM::ExecuteCommand"<<" | "<<"Command "<<commandName.c_str()<<" not found\n"<<termcolor::reset;
 		return fail;
 	}
 
 	BaseCommandStateKey key;
 	key.stateName = runningStateInfo_.stateName;
 	key.commandName = commandName;
-	bool allowed;
 
 	if (stateCommandsMap_.count(key) > 0) {
+		bool allowed;
 		// command exists and the mapping with the state as well
 		allowed = stateCommandsMap_[key];
 		if (allowed) {
@@ -160,13 +160,13 @@ retval FSM::ExecuteCommand(const std::string &commandName)
 			return (commandInfo.commandClassPtr->Execute());
 		}
 
-		std::cout<<termcolor::red<<"FSM::ExecuteCommand"<<" | "<<"Command "<<commandName.c_str()<<" cannot be used in state"<<runningStateInfo_.stateName.c_str()<<"\n"<<termcolor::reset;
+		//std::cout<<termcolor::red<<"FSM::ExecuteCommand"<<" | "<<"Command "<<commandName.c_str()<<" cannot be used in state"<<runningStateInfo_.stateName.c_str()<<"\n"<<termcolor::reset;
 		//ortos::DebugConsole::Write(//ortos::LogLevel::warning, "FSM::ExecuteCommand", "Command \"%s\" cannot be used in state \"%s\"", commandName.c_str(), runningStateInfo_.stateName.c_str());
 
 		return fail;
 	}
 
-	std::cout<<termcolor::red<<"FSM::ExecuteCommand"<<" | "<<"Command "<<commandName.c_str()<<" is not associated to state "<<runningStateInfo_.stateName.c_str()<<"\n"<<termcolor::reset;
+	//std::cout<<termcolor::red<<"FSM::ExecuteCommand"<<" | "<<"Command "<<commandName.c_str()<<" is not associated to state "<<runningStateInfo_.stateName.c_str()<<"\n"<<termcolor::reset;
 	//ortos::DebugConsole::Write(//ortos::LogLevel::error, "FSM::ExecuteCommand", "Command \"%s\" is not associated to state \"%s\"", commandName.c_str(), runningStateInfo_.stateName.c_str());
 	return fail;
 }
@@ -588,25 +588,25 @@ void FSM::FillStateCommandsEnabledMap(std::map<std::string, std::vector<std::str
 	}
 }
 
-std::string FSM::GetPreviousStateName()
+std::string FSM::GetPreviousStateName() const
 {
 	return previousStateInfo_.stateName;
 
 }
 
-std::string FSM::GetCurrentStateName()
+std::string FSM::GetCurrentStateName() const
 {
 	return runningStateInfo_.stateName;
 
 }
 
-std::string FSM::GetNextStateName()
+std::string FSM::GetNextStateName() const
 {
 	return nextStateInfo_.stateName;
 
 }
 
-uint32_t FSM::GetCurrentStateCodeNumber()
+uint32_t FSM::GetCurrentStateCodeNumber() const
 {
 	return runningStateInfo_.stateCodeNumber;
 }

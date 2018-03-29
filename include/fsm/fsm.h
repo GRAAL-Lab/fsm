@@ -14,7 +14,7 @@
 #include <vector>
 
 namespace fsm {
-enum retval {
+	enum retval {
 		fail,
 		ok,
 		no_new
@@ -32,32 +32,32 @@ namespace fsm
 
 class FSM {
 public:
-	FSM() = default;
-	~FSM() = default;
-	FSM(const FSM &) = default;
-	FSM(FSM &&) = default;
-	FSM &operator=(const FSM &) = default;
-	FSM &operator=(FSM &&) = default;
+	     FSM       ( )             = default;
+	     ~FSM      ( )             = default;
+	     FSM       ( const FSM & ) = default;
+	     FSM       ( FSM && )      = default;
+	FSM& operator= ( const FSM & ) = default;
+	FSM& operator= ( FSM && )      = default;
 
-	retval AddState(const std::string &stateName, BaseState* stateClassPtr);
-	retval SetStateCodeNumber(const std::string &stateName, uint32_t stateCodeNumber);
-	retval SetInitState(const std::string &initStateName);
-	retval SetNextState(const std::string &landingStateName);
-	retval ExecuteState();
-	retval ExecuteCommand(const std::string &commandName);
-	retval ExecuteTransition(const std::string &transitionName);
+	retval AddState           ( const std::string &stateName, BaseState* stateClassPtr );
+	retval SetStateCodeNumber ( const std::string &stateName, uint32_t stateCodeNumber );
+	retval SetInitState       ( const std::string &initStateName );
+	retval SetNextState       ( const std::string &landingStateName );
+	retval ExecuteState       ( );
+	retval ExecuteCommand     ( const std::string &commandName );
+	retval ExecuteTransition  ( const std::string &transitionName );
 
-	bool CommandExists(const std::string &commandName);
-	bool CommandAllowed(const std::string &commandName);
+	bool   CommandExists  ( const std::string &commandName );
+	bool   CommandAllowed ( const std::string &commandName );
 
-	retval AddCommand(const std::string &commandName, BaseCommand* commandClassPtr);
-	retval EnableCommandInState(const std::string &stateName, const std::string &commandName, bool allows);
-	retval DisableAllCommandsInState(const std::string &stateName);
+	retval AddCommand                ( const std::string &commandName, BaseCommand* commandClassPtr );
+	retval EnableCommandInState      ( const std::string &stateName, const std::string &commandName, bool allows );
+	retval DisableAllCommandsInState ( const std::string &stateName );
 
-	retval AddTransitionFunction(const std::string &transitionFunctionName, BaseTransition* transitionFunctionClassPtr);
+	retval AddTransitionFunction ( const std::string &transitionFunctionName, BaseTransition* transitionFunctionClassPtr );
 
-	retval EnableTransition(const std::string &startingStateName, const std::string &landingStateName, bool allows);
-	retval SetTransitionFunction(const std::string &startingStateName, const std::string &landingStateName, const std::string &transitionFunctionName);
+	retval EnableTransition      ( const std::string &startingStateName, const std::string &landingStateName, bool allows );
+	retval SetTransitionFunction ( const std::string &startingStateName, const std::string &landingStateName, const std::string &transitionFunctionName );
 
 	retval DisableAllTransitionFromState ( const std::string &startingStateName );
 	retval DisableAllTransitionToState   ( const std::string &landingStateName );
@@ -67,22 +67,22 @@ public:
 	retval ExecuteEvent   ( const std::string &eventName );
 	retval PropagateEvent ( const std::string &eventName );
 
-	retval ProcessEventQueue();
+	retval ProcessEventQueue ( );
 
-	retval ClearEventQueue();
-	retval GetEventFromQueue(std::string *eventName, int16_t *priority);
+	retval ClearEventQueue   ( );
+	retval GetEventFromQueue ( std::string *eventName, int16_t *priority );
 
-	retval SwitchState();
-	void FillStateCommandsEnabledMap(std::map<std::string, std::vector<std::string> > *stateCommandsEnabledMap);
+	retval SwitchState                 ( );
+	void   FillStateCommandsEnabledMap ( std::map<std::string, std::vector<std::string> > *stateCommandsEnabledMap );
 
-	std::string GetPreviousStateName();
-	std::string GetCurrentStateName();
-	std::string GetNextStateName();
+	std::string GetPreviousStateName ( ) const;
+	std::string GetCurrentStateName  ( ) const;
+	std::string GetNextStateName     ( ) const;
 
-	uint32_t GetCurrentStateCodeNumber();
+	uint32_t GetCurrentStateCodeNumber ( ) const;
 
 private:
-	void SetHooks();
+	void SetHooks( );
 
 	struct BaseCommandStateKey {
 		std::string stateName = { "" };
@@ -94,11 +94,11 @@ private:
 	};
 
 	struct BaseStateInfo {
-		BaseState* stateClassPtr = { nullptr };
+		BaseState*  stateClassPtr = { nullptr };
 		std::string stateName = { "unknown" };
-		uint32_t stateCodeNumber = { 0 };
+		uint32_t    stateCodeNumber = { 0 };
 
-		BaseStateInfo() = default;
+		BaseStateInfo ( ) = default;
 
 		bool operator!=(const BaseStateInfo& rhs) const {
 			return (stateName != rhs.stateName);
@@ -107,23 +107,23 @@ private:
 
 	struct BaseCommandInfo {
 		BaseCommand* commandClassPtr = { nullptr };
-		std::string commandName = { "" };
+		std::string  commandName = { "" };
 
-		BaseCommandInfo() = default;
+		BaseCommandInfo ( ) = default;
 	};
 
 	struct BaseTransitionInfo {
 		BaseTransition* transitionFunctionClassPtr = { nullptr };
-		std::string transitionFunctionName = { "" };
+		std::string     transitionFunctionName = { "" };
 
-		BaseTransitionInfo() = default;
+		BaseTransitionInfo ( ) = default;
 	};
 
 	struct BaseEventInfo {
-		BaseEvent* eventClassPtr = { nullptr };
+		BaseEvent*  eventClassPtr = { nullptr };
 		std::string eventName = { "" };
 
-		BaseEventInfo() = default;
+		BaseEventInfo ( ) = default;
 	};
 
 	struct BaseTransitionsMapKey {
@@ -137,7 +137,7 @@ private:
 
 	struct BaseEventPriorityKey {
 		std::string eventName = { "" };
-		int16_t priority = { 0 };
+		int16_t     priority = { 0 };
 
 		bool operator<(const BaseEventPriorityKey& rhs) const {
 			return (priority < rhs.priority);
