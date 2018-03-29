@@ -15,8 +15,8 @@
 #include "termcolor.h"
 
 struct MyContext {
-	int a;
-	double b;
+	int a    { };
+	double b { };
 
 	void DebugPrint(const std::string &str) {
 		std::cout<<termcolor::cyan<<"MyContext::DebugPrint"<<" | "<<str.c_str()<<" a="<<a<<" b="<<b<<"\n"<<termcolor::reset;
@@ -54,11 +54,16 @@ class MyFirstState : public fsm::BaseState {
 public:
 	MyFirstState();
 	~MyFirstState() override;
-	int32_t OnEntry() override;
-	int32_t Begin() override;
-	int32_t Execute() override;
-	int32_t End() override;
-	int32_t OnExit() override;
+	MyFirstState(const MyFirstState &) = default;
+	MyFirstState(MyFirstState &&) = default;
+	MyFirstState &operator=(const MyFirstState &) = default;
+	MyFirstState &operator=(MyFirstState &&) = default;
+
+	fsm::retval OnEntry() override;
+	fsm::retval Begin() override;
+	fsm::retval Execute() override;
+	fsm::retval End() override;
+	fsm::retval OnExit() override;
 
 	virtual void SetContext(MyContext* context);
 protected:
@@ -74,19 +79,19 @@ MyFirstState::~MyFirstState() {
 	MyDebug::DebugConsole(MyDebug::info, "MyFirstState", "~MyFirstState", "\n");
 }
 
-int32_t MyFirstState::OnEntry() {
+fsm::retval MyFirstState::OnEntry() {
 	MyDebug::DebugConsole(MyDebug::info, "MyFirstState", "OnEntry", "\n");
 
-	return true;
+	return fsm::ok;
 }
 
-int32_t MyFirstState::Begin() {
+fsm::retval MyFirstState::Begin() {
 	MyDebug::DebugConsole(MyDebug::info, "MyFirstState", "Begin", "\n");
 
-	return true;
+	return fsm::ok;
 }
 
-int32_t MyFirstState::Execute() {
+fsm::retval MyFirstState::Execute() {
 	std::stringstream ss;
 	ss<<stateName_<<"\n";
 	MyDebug::DebugConsole(MyDebug::info, "MyFirstState", "Execute", ss.str());
@@ -102,23 +107,23 @@ int32_t MyFirstState::Execute() {
 		fsm_->SetNextState("S3");
 	}
 
-	return true;
+	return fsm::ok;
 }
 
-int32_t MyFirstState::End() {
+fsm::retval MyFirstState::End() {
 	std::stringstream ss;
 	ss<<stateName_<<"\n";
 	MyDebug::DebugConsole(MyDebug::info, "MyFirstState", "End", ss.str());
 
-	return true;
+	return fsm::ok;
 }
 
-int32_t MyFirstState::OnExit() {
+fsm::retval MyFirstState::OnExit() {
 	std::stringstream ss;
 	ss<<stateName_<<"\n";
 	MyDebug::DebugConsole(MyDebug::info, "MyFirstState", "OnExit", ss.str());
 
-	return true;
+	return fsm::ok;
 }
 
 void MyFirstState::SetContext(MyContext* context) {
@@ -129,6 +134,10 @@ class MySecondState : public MyFirstState {
 public:
 	MySecondState();
 	~MySecondState() override;
+	MySecondState(const MySecondState &) = default;
+	MySecondState(MySecondState &&) = default;
+	MySecondState &operator=(const MySecondState &) = default;
+	MySecondState &operator=(MySecondState &&) = default;
 };
 
 MySecondState::MySecondState() {
@@ -144,11 +153,16 @@ class MyThirdState : public fsm::BaseState {
 public:
 	MyThirdState();
 	~MyThirdState() override;
-	int32_t OnEntry() override;
-	int32_t Begin() override;
-	int32_t Execute() override;
-	int32_t End() override;
-	int32_t OnExit() override;
+	MyThirdState(const MyThirdState &) = default;
+	MyThirdState(MyThirdState &&) = default;
+	MyThirdState &operator=(const MyThirdState &) = default;
+	MyThirdState &operator=(MyThirdState &&) = default;
+
+	fsm::retval OnEntry() override;
+	fsm::retval Begin() override;
+	fsm::retval Execute() override;
+	fsm::retval End() override;
+	fsm::retval OnExit() override;
 
 	virtual void SetContext(MyContext* context);
 protected:
@@ -165,23 +179,23 @@ MyThirdState::~MyThirdState() {
 	MyDebug::DebugConsole(MyDebug::info, "MyThirdState", "~MyThirdState", "\n");
 }
 
-int32_t MyThirdState::OnEntry() {
+fsm::retval MyThirdState::OnEntry() {
 	std::stringstream ss;
 	ss<<stateName_<<"\n";
 	MyDebug::DebugConsole(MyDebug::info, "MyThirdState", "OnEntry", ss.str());
 
-	return true;
+	return fsm::ok;
 }
 
-int32_t MyThirdState::Begin() {
+fsm::retval MyThirdState::Begin() {
 	std::stringstream ss;
 	ss<<stateName_<<"\n";
 	MyDebug::DebugConsole(MyDebug::info, "MyThirdState", "Begin", ss.str());
 
-	return true;
+	return fsm::ok;
 }
 
-int32_t MyThirdState::Execute() {
+fsm::retval MyThirdState::Execute() {
 	std::stringstream ss;
 	ss<<stateName_<<"\n";
 	MyDebug::DebugConsole(MyDebug::info, "MyThirdState", "Execute", ss.str());
@@ -196,23 +210,23 @@ int32_t MyThirdState::Execute() {
 	fsm_->EmitEvent("E4", 3);
 	fsm_->EmitEvent("E5", 4);
 
-	return true;
+	return fsm::ok;
 }
 
-int32_t MyThirdState::End() {
+fsm::retval MyThirdState::End() {
 	std::stringstream ss;
 	ss<<stateName_<<"\n";
 	MyDebug::DebugConsole(MyDebug::info, "MyThirdState", "End", ss.str());
 
-	return true;
+	return fsm::ok;
 }
 
-int32_t MyThirdState::OnExit() {
+fsm::retval MyThirdState::OnExit() {
 	std::stringstream ss;
 	ss<<stateName_<<"\n";
 	MyDebug::DebugConsole(MyDebug::info, "MyThirdState", "OnExit", ss.str());
 
-	return true;
+	return fsm::ok;
 }
 
 void MyThirdState::SetContext(MyContext* context) {
@@ -223,8 +237,12 @@ class MyFirstCommand : public fsm::BaseCommand {
 public:
 	MyFirstCommand();
 	~MyFirstCommand() override;
+	MyFirstCommand(const MyFirstCommand &) = default;
+	MyFirstCommand(MyFirstCommand &&) = default;
+	MyFirstCommand &operator=(const MyFirstCommand &) = default;
+	MyFirstCommand &operator=(MyFirstCommand &&) = default;
 
-	int32_t Execute() override;
+	fsm::retval Execute() override;
 
 	virtual void SetContext(MyContext* context);
 
@@ -241,7 +259,7 @@ MyFirstCommand::~MyFirstCommand() {
 	MyDebug::DebugConsole(MyDebug::info, "MyFirstCommand", "~MyFirstCommand", "\n");
 }
 
-int32_t MyFirstCommand::Execute() {
+fsm::retval MyFirstCommand::Execute() {
 	std::stringstream ss;
 	ss<<commandName_<<"\n";
 	MyDebug::DebugConsole(MyDebug::info, "MyFirstCommand", "Execute", ss.str());
@@ -249,7 +267,7 @@ int32_t MyFirstCommand::Execute() {
 	context_->a = 0;
 	context_->DebugPrint(commandName_);
 
-	return true;
+	return fsm::ok;
 }
 
 void MyFirstCommand::SetContext(MyContext* context) {
@@ -260,8 +278,12 @@ class MyFirstTransition : public fsm::BaseTransition {
 public:
 	MyFirstTransition();
 	~MyFirstTransition() override;
+	MyFirstTransition(const MyFirstTransition &) = default;
+	MyFirstTransition(MyFirstTransition &&) = default;
+	MyFirstTransition &operator=(const MyFirstTransition &) = default;
+	MyFirstTransition &operator=(MyFirstTransition &&) = default;
 
-	int32_t Execute() override;
+	fsm::retval Execute() override;
 
 	virtual void SetContext(MyContext* context);
 
@@ -280,14 +302,15 @@ MyFirstTransition::~MyFirstTransition() {
 	MyDebug::DebugConsole(MyDebug::info, "MyFirstTransition", "~MyFirstTransition", "\n");
 }
 
-int32_t MyFirstTransition::Execute() {
+fsm::retval MyFirstTransition::Execute() {
 	std::stringstream ss;
 	ss<<transitionName_<<"\n";
 	MyDebug::DebugConsole(MyDebug::info, "MyFirstTransition", "Execute", ss.str());
 
 	context_->a = 0;
 	context_->DebugPrint(transitionName_);
-	return true;
+
+	return fsm::ok;
 }
 
 void MyFirstTransition::SetContext(MyContext* context) {
@@ -298,9 +321,13 @@ class MyFirstEvent : public fsm::BaseEvent {
 public:
 	MyFirstEvent();
 	~MyFirstEvent() override;
+	MyFirstEvent(const MyFirstEvent &) = default;
+	MyFirstEvent(MyFirstEvent &&) = default;
+	MyFirstEvent &operator=(const MyFirstEvent &) = default;
+	MyFirstEvent &operator=(MyFirstEvent &&) = default;
 
-	int32_t Execute() override;
-	int32_t Propagate() override;
+	fsm::retval Execute() override;
+	fsm::retval Propagate() override;
 
 	virtual void SetContext(MyContext* context);
 
@@ -319,7 +346,7 @@ MyFirstEvent::~MyFirstEvent() {
 	MyDebug::DebugConsole(MyDebug::info, "MyFirstEvent", "~MyFirstEvent", "\n");
 }
 
-int32_t MyFirstEvent::Execute() {
+fsm::retval MyFirstEvent::Execute() {
 	std::stringstream ss;
 	ss<<eventName_<<"\n";
 	MyDebug::DebugConsole(MyDebug::info, "MyFirstEvent", "Execute", ss.str());
@@ -328,15 +355,15 @@ int32_t MyFirstEvent::Execute() {
 
 	context_->DebugPrint(eventName_);
 
-	return true;
+	return fsm::ok;
 }
 
-int32_t MyFirstEvent::Propagate() {
+fsm::retval MyFirstEvent::Propagate() {
 	std::stringstream ss;
 	ss<<eventName_<<"\n";
 	MyDebug::DebugConsole(MyDebug::info, "MyFirstEvent", "Propagate", ss.str());
 
-	return true;
+	return fsm::ok;
 }
 
 void MyFirstEvent::SetContext(MyContext* context) {
@@ -347,9 +374,13 @@ class MySecondEvent : public fsm::BaseEvent {
 public:
 	MySecondEvent();
 	~MySecondEvent() override;
+	MySecondEvent(const MySecondEvent &) = default;
+	MySecondEvent(MySecondEvent &&) = default;
+	MySecondEvent &operator=(const MySecondEvent &) = default;
+	MySecondEvent &operator=(MySecondEvent &&) = default;
 
-	int32_t Execute() override;
-	int32_t Propagate() override;
+	fsm::retval Execute() override;
+	fsm::retval Propagate() override;
 
 	virtual void SetContext(MyContext* context);
 
@@ -368,22 +399,23 @@ MySecondEvent::~MySecondEvent() {
 	MyDebug::DebugConsole(MyDebug::info, "MySecondEvent", "~MySecondEvent", "\n");
 }
 
-int32_t MySecondEvent::Execute() {
+fsm::retval MySecondEvent::Execute() {
 	std::stringstream ss;
 	ss<<eventName_<<"\n";
 	MyDebug::DebugConsole(MyDebug::info, "MySecondEvent", "Execute", ss.str());
 
 	context_->a = 0;
 	context_->DebugPrint(eventName_);
-	return true;
+
+	return fsm::ok;
 }
 
-int32_t MySecondEvent::Propagate() {
+fsm::retval MySecondEvent::Propagate() {
 	std::stringstream ss;
 	ss<<eventName_<<"\n";
 	MyDebug::DebugConsole(MyDebug::info, "MySecondEvent", "Propagate", ss.str());
 
-	return true;
+	return fsm::ok;
 }
 
 void MySecondEvent::SetContext(MyContext* context) {
@@ -391,17 +423,10 @@ void MySecondEvent::SetContext(MyContext* context) {
 }
 
 static const int32_t TIME_TO_WAIT = 1000L;
+static const int32_t LOOPS = 8L;
 
-int main (int argc, char *argv[]) {
+int main (/* int argc, char *argv[] */) {
 	int ret;
-	//ortos::Task* task = //ortos::Task::GetInstance();
-	//task->SetType(//ortos::TaskType::user);
-	//task->SetSampleTime(//ortos::constants::oneMillisecond * 500);
-	//ret = task->CreateSync("FSMTester");
-	//if (ret != true) {
-		//ortos::DebugConsole::Write(//ortos::LogLevel::error, "task", "Error creating the task!");
-		//task->Exit();
-	//}
 
 	MyFirstState s1;
 	MySecondState s2;
@@ -472,42 +497,20 @@ int main (int argc, char *argv[]) {
 
 	fsm.SetInitState("S1");
 
-	//ortos::xcom::XCOMInterface* xcom = //ortos::xcom::XCOMInterface::GetInstance();
-
 	int loop = 1;
 
-	while (/*task->Continue() && */ loop < 8) {
-		//xcom->Synchronize();
-
-		//ortos::DebugConsole::Write(//ortos::LogLevel::notice, "task", "loop %d (%d)", loop, loop%4);
-
-		//ortos::DebugConsole::Write(//ortos::LogLevel::notice, "task", "Before execute command");
+	while (loop < LOOPS) {
 
 		fsm.ExecuteCommand("CMD1");
 
-		//ortos::DebugConsole::Write(//ortos::LogLevel::notice, "task", "Before execute state");
-
 		fsm.ExecuteState();
-
-		//ortos::DebugConsole::Write(//ortos::LogLevel::notice, "task", "Before Process Event Queue");
 
 		fsm.ProcessEventQueue();
 
-		//ortos::DebugConsole::Write(//ortos::LogLevel::notice, "task", "Before switch state");
-
 		fsm.SwitchState();
-
-		//ortos::DebugConsole::Write(//ortos::LogLevel::notice, "task", "Before wait period");
 
 		++loop;
 
 		std::this_thread::sleep_for(std::chrono::milliseconds(TIME_TO_WAIT));
-		//task->WaitPeriod();
 	}
-	//ortos::DebugConsole::Write(//ortos::LogLevel::notice, "task", "end");
-	//xcom->Release();
-	//xcom->ReleaseInstance();
-
-	//task->Exit();
 }
-

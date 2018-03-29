@@ -9,8 +9,8 @@
 //! :license: BSD, see LICENSE for details
 //!
 
-#ifndef TERMCOLOR_HPP_
-#define TERMCOLOR_HPP_
+#ifndef TERMCOLOR_H
+#define TERMCOLOR_H
 
 // the following snippet of code detects the current OS and
 // defines the appropriate macro that is used to wrap some
@@ -60,7 +60,7 @@ namespace termcolor
     #if defined(TERMCOLOR_OS_WINDOWS)
         inline void win_change_attributes(std::ostream& stream, int foreground, int background=-1);
     #endif
-    }
+    } // namespace _internal
 
     inline
     std::ostream& colorize(std::ostream& stream)
@@ -450,7 +450,8 @@ namespace termcolor
         {
             if (&stream == &std::cout) {
                 return stdout;
-            } else if ((&stream == &std::cerr) || (&stream == &std::clog)) {
+            }
+            if ((&stream == &std::cerr) || (&stream == &std::clog)) {
                 return stderr;
             }
 
@@ -556,4 +557,4 @@ namespace termcolor
 #undef TERMCOLOR_OS_MACOS
 #undef TERMCOLOR_OS_LINUX
 
-#endif // TERMCOLOR_HPP_
+#endif // TERMCOLOR_H

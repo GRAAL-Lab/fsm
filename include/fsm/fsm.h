@@ -5,13 +5,22 @@
  *      Author: wonder
  */
 
-#ifndef SRC_ORTOS_FSM_FSM_H_
-#define SRC_ORTOS_FSM_FSM_H_
+#ifndef FSM_FSM_H
+#define FSM_FSM_H
 
 #include <map>
 #include <queue>
 #include <string>
 #include <vector>
+
+namespace fsm {
+enum retval {
+		fail,
+		ok,
+		no_new
+	};
+} // namespace fsm
+
 
 #include "basecommand.h"
 #include "baseevent.h"
@@ -25,46 +34,51 @@ class FSM {
 public:
 	FSM() = default;
 	~FSM() = default;
+	FSM(const FSM &) = default;
+	FSM(FSM &&) = default;
+	FSM &operator=(const FSM &) = default;
+	FSM &operator=(FSM &&) = default;
 
-	int32_t AddState(std::string stateName, BaseState* stateClassPtr);
-	int32_t SetStateCodeNumber(std::string stateName, uint32_t stateCodeNumber);
-	int32_t SetInitState(std::string initStateName);
-	int32_t SetNextState(std::string landingStateName);
-	int32_t ExecuteState();
-	int32_t ExecuteCommand(std::string commandName);
-	int32_t ExecuteTransition(std::string transitionName);
+	retval AddState(const std::string &stateName, BaseState* stateClassPtr);
+	retval SetStateCodeNumber(const std::string &stateName, uint32_t stateCodeNumber);
+	retval SetInitState(const std::string &initStateName);
+	retval SetNextState(const std::string &landingStateName);
+	retval ExecuteState();
+	retval ExecuteCommand(const std::string &commandName);
+	retval ExecuteTransition(const std::string &transitionName);
 
-	bool CommandExists(std::string commandName);
-	bool CommandAllowed(std::string commandName);
+	bool CommandExists(const std::string &commandName);
+	bool CommandAllowed(const std::string &commandName);
 
-	int32_t AddCommand(std::string commandName, BaseCommand* commandClassPtr);
-	int32_t EnableCommandInState(std::string stateName, std::string commandName, bool allows);
-	int32_t DisableAllCommandsInState(std::string stateName);
+	retval AddCommand(const std::string &commandName, BaseCommand* commandClassPtr);
+	retval EnableCommandInState(const std::string &stateName, const std::string &commandName, bool allows);
+	retval DisableAllCommandsInState(const std::string &stateName);
 
-	int32_t AddTransitionFunction(std::string transitionFunctionName, BaseTransition* transitionFunctionClassPtr);
+	retval AddTransitionFunction(const std::string &transitionFunctionName, BaseTransition* transitionFunctionClassPtr);
 
-	int32_t EnableTransition(std::string startingStateName, std::string landingStateName, bool allows);
-	int32_t SetTransitionFunction(std::string startingStateName, std::string landingStateName, std::string transitionFunctionName);
+	retval EnableTransition(const std::string &startingStateName, const std::string &landingStateName, bool allows);
+	retval SetTransitionFunction(const std::string &startingStateName, const std::string &landingStateName, const std::string &transitionFunctionName);
 
-	int32_t DisableAllTransitionFromState(std::string startingStateName);
-	int32_t DisableAllTransitionToState(std::string landingStateName);
+	retval DisableAllTransitionFromState ( const std::string &startingStateName );
+	retval DisableAllTransitionToState   ( const std::string &landingStateName );
 
-	int32_t AddEvent(std::string eventName, BaseEvent* eventClassPtr);
-	int32_t EmitEvent(std::string eventName, int16_t priority);
-	int32_t ExecuteEvent(std::string eventName);
-	int32_t PropagateEvent(std::string eventName);
+	retval AddEvent       ( const std::string &eventName, BaseEvent* eventClassPtr );
+	retval EmitEvent      ( const std::string &eventName, int16_t priority );
+	retval ExecuteEvent   ( const std::string &eventName );
+	retval PropagateEvent ( const std::string &eventName );
 
-	int32_t ProcessEventQueue();
+	retval ProcessEventQueue();
 
-	int32_t ClearEventQueue();
-	int32_t GetEventFromQueue(std::string& eventName, int16_t& priority);
+	retval ClearEventQueue();
+	retval GetEventFromQueue(std::string *eventName, int16_t *priority);
 
-	int32_t SwitchState();
-	void FillStateCommandsEnabledMap(std::map<std::string, std::vector<std::string> > &stateCommandsEnabledMap);
+	retval SwitchState();
+	void FillStateCommandsEnabledMap(std::map<std::string, std::vector<std::string> > *stateCommandsEnabledMap);
 
 	std::string GetPreviousStateName();
 	std::string GetCurrentStateName();
 	std::string GetNextStateName();
+
 	uint32_t GetCurrentStateCodeNumber();
 
 private:
@@ -148,4 +162,4 @@ private:
 
 } // namespace fsm
 
-#endif /* SRC_ORTOS_FSM_FSM_H_ */
+#endif // FSM_FSM_H

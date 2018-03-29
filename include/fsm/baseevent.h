@@ -5,10 +5,12 @@
  *      Author: wonder
  */
 
-#ifndef SRC_ORTOS_FSM_BASEEVENT_H_
-#define SRC_ORTOS_FSM_BASEEVENT_H_
+#ifndef FSM_BASEEVENT_H
+#define FSM_BASEEVENT_H
 
 #include <cstdint>
+
+#include "fsm.h"
 
 namespace fsm
 {
@@ -19,10 +21,15 @@ class BaseEvent {
 public:
 	BaseEvent() = default;
 	virtual ~BaseEvent() = default;
-	virtual int32_t Execute() = 0;
-	virtual int32_t Propagate() = 0;
+	BaseEvent(const BaseEvent &) = default;
+	BaseEvent(BaseEvent &&) = default;
+	BaseEvent &operator=(const BaseEvent &) = default;
+	BaseEvent &operator=(BaseEvent &&) = default;
 
-	virtual int32_t SetFSM(FSM* fsm);
+	virtual retval Execute() = 0;
+	virtual retval Propagate() = 0;
+
+	virtual retval SetFSM(FSM* fsm);
 
 protected:
 	FSM* fsm_ = { nullptr };
@@ -30,4 +37,4 @@ protected:
 
 } // namespace fsm
 
-#endif /* SRC_ORTOS_FSM_BASEEVENT_H_ */
+#endif // FSM_BASEEVENT_H

@@ -5,23 +5,23 @@
  *      Author: wonder
  */
 
-#include "basetransition.h"
 #include "fsm.h"
+#include "basetransition.h"
 
 namespace fsm
 {
 
-int32_t BaseTransition::SetFSM(FSM* fsm) {
+retval BaseTransition::SetFSM(FSM* fsm) {
 	if (fsm != nullptr) {
 		//if (fsm_ != nullptr) {
 		//	ortos::DebugConsole::Write(//ortos::LogLevel::warning, "BaseTransition::SetFSM", "Overwriting existing fsm! (%p => %p)", fsm, fsm_);
 		//}
 		fsm_ = fsm;
-		return true;
+		return ok;
 	}
 
 	//ortos::DebugConsole::Write(//ortos::LogLevel::error, "BaseTransition::SetFSM", "fsm argument is NULL");
-	return false;
+	return fail;
 }
 
 } // namespace fsm

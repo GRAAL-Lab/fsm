@@ -5,10 +5,12 @@
  *      Author: wonder
  */
 
-#ifndef SRC_ORTOS_FSM_BASESTATE_H_
-#define SRC_ORTOS_FSM_BASESTATE_H_
+#ifndef FSM_BASESTATE_H
+#define FSM_BASESTATE_H
 
 #include <cstdint>
+
+#include "fsm.h"
 
 namespace fsm
 {
@@ -17,15 +19,20 @@ class FSM;
 
 class BaseState {
 public:
-	                BaseState  ( )     = default;
-	virtual         ~BaseState ( )     = default;
-	virtual int32_t OnEntry    ( )     { return true;};
-	virtual int32_t Begin      ( )     { return true;};
-	virtual int32_t Execute    ( )     = 0;
-	virtual int32_t End        ( )     { return true;};
-	virtual int32_t OnExit     ( )     { return true;};
+	               BaseState  ( )     = default;
+	virtual        ~BaseState ( )     = default;
+	BaseState(const BaseState &) = default;
+	BaseState(BaseState &&) = default;
+	BaseState &operator=(const BaseState &) = default;
+	BaseState &operator=(BaseState &&) = default;
 
-	virtual int32_t SetFSM     ( FSM* fsm );
+	virtual retval OnEntry    ( )     { return ok;};
+	virtual retval Begin      ( )     { return ok;};
+	virtual retval Execute    ( )     = 0;
+	virtual retval End        ( )     { return ok;};
+	virtual retval OnExit     ( )     { return ok;};
+
+	virtual retval SetFSM     ( FSM* fsm );
 
 protected:
 	FSM* fsm_ = { nullptr };
@@ -33,4 +40,4 @@ protected:
 
 } // namespace fsm
 
-#endif /* SRC_ORTOS_FSM_BASESTATE_H_ */
+#endif // FSM_BASESTATE_H

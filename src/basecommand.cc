@@ -5,23 +5,23 @@
  *      Author: wonder
  */
 
-#include "basecommand.h"
 #include "fsm.h"
+#include "basecommand.h"
 
 namespace fsm
 {
 
-int32_t BaseCommand::SetFSM(FSM* fsm) {
+retval BaseCommand::SetFSM(FSM* fsm) {
 	if (fsm != nullptr) {
 		//if (fsm_ != nullptr) {
 			//ortos::DebugConsole::Write(//ortos::LogLevel::warning, "BaseCommand::SetFSM", "Overwriting existing fsm! (%p => %p)", fsm, fsm_);
 		//}
 		fsm_ = fsm;
-		return true;
+		return ok;
 	}
 
 	//ortos::DebugConsole::Write(//ortos::LogLevel::error, "BaseCommand::SetFSM", "fsm argument is NULL");
-	return false;
+	return fail;
 }
 
 } // namespace fsm
