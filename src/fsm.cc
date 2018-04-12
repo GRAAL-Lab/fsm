@@ -35,7 +35,8 @@ retval FSM::AddState(const std::string &stateName, BaseState* stateClassPtr)
 	stateInfo.stateClassPtr = stateClassPtr;
 	stateInfo.stateName = stateName;
 
-	stateFunctionsMap_[stateName] = stateInfo;
+	//stateFunctionsMap_[stateName] = stateInfo;
+	stateFunctionsMap_.insert(std::pair<std::string, BaseStateInfo>(stateName, stateInfo));
 
 	return ok;
 }

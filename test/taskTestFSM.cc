@@ -32,6 +32,7 @@ namespace MyDebug {
 	};
 	static void DebugConsole(const log_level &ll, const std::string &cl, const std::string &func, const std::string &str)
 	{
+		/*
 		switch (ll) {
 			case info:
 			std::cout<<termcolor::cyan;
@@ -46,7 +47,12 @@ namespace MyDebug {
 			std::cout<<termcolor::red;
 			break;
 		}
-		std::cout<<cl<<"::"<<func<<" | "<<str<<termcolor::reset;
+		//std::cout<<cl<<"::"<<
+		//	func<<" | "<<
+		//	str<<
+		//	termcolor::reset;
+		std::cout<<termcolor::reset;
+		*/
 	}
 }; // namespace MyDebug
 
@@ -72,7 +78,12 @@ protected:
 };
 
 MyFirstState::MyFirstState() {
-	MyDebug::DebugConsole(MyDebug::info, "MyFirstState", "MyFirstState", "\n");
+	//MyDebug::DebugConsole(
+	//	MyDebug::info,
+	//	std::string("MyFirstState"),
+	//	std::string("MyFirstState"),
+	//	std::string("\n")
+	//	);
 }
 
 MyFirstState::~MyFirstState() {
@@ -142,7 +153,7 @@ public:
 
 MySecondState::MySecondState() {
 	stateName_ = "MySecondState";
-	MyDebug::DebugConsole(MyDebug::info, "MySecondState", "MySecondState", "\n");
+	//MyDebug::DebugConsole(MyDebug::info, "MySecondState", "MySecondState", "\n");
 }
 
 MySecondState::~MySecondState() {
@@ -172,7 +183,7 @@ protected:
 
 MyThirdState::MyThirdState() {
 	//stateName_ = "MyThirdState";
-	MyDebug::DebugConsole(MyDebug::info, "MyThirdState", "MyThirdState", "\n");
+	//MyDebug::DebugConsole(MyDebug::info, "MyThirdState", "MyThirdState", "\n");
 }
 
 MyThirdState::~MyThirdState() {
