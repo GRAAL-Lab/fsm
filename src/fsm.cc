@@ -1,5 +1,5 @@
 /*
- * //ortos_fsm.cc
+ * fsm.cc
  *
  *  Created on: May 11, 2016
  *      Author: wonder
@@ -592,19 +592,16 @@ void FSM::FillStateCommandsEnabledMap(std::map<std::string, std::vector<std::str
 std::string FSM::GetPreviousStateName() const
 {
 	return previousStateInfo_.stateName;
-
 }
 
 std::string FSM::GetCurrentStateName() const
 {
 	return runningStateInfo_.stateName;
-
 }
 
 std::string FSM::GetNextStateName() const
 {
 	return nextStateInfo_.stateName;
-
 }
 
 uint32_t FSM::GetCurrentStateCodeNumber() const
