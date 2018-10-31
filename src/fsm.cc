@@ -140,7 +140,7 @@ retval FSM::ExecuteCommand(const std::string &commandName)
 		commandInfo = commandFunctionsMap_[commandName];
 	} else {
 		//ortos::DebugConsole::Write(//ortos::LogLevel::error, "FSM::ExecuteCommand", "Command \"%s\" not found", commandName.c_str());
-		//std::cout<<termcolor::red<<"FSM::ExecuteCommand"<<" | "<<"Command "<<commandName.c_str()<<" not found\n"<<termcolor::reset;
+        std::cout<<termcolor::red<<"FSM::ExecuteCommand"<<" | "<<"Command "<<commandName.c_str()<<" not found\n"<<termcolor::reset;
 		return fail;
 	}
 
@@ -161,13 +161,13 @@ retval FSM::ExecuteCommand(const std::string &commandName)
 			return (commandInfo.commandClassPtr->Execute());
 		}
 
-		//std::cout<<termcolor::red<<"FSM::ExecuteCommand"<<" | "<<"Command "<<commandName.c_str()<<" cannot be used in state"<<runningStateInfo_.stateName.c_str()<<"\n"<<termcolor::reset;
+        std::cout<<termcolor::red<<"FSM::ExecuteCommand"<<" | "<<"Command "<<commandName.c_str()<<" cannot be used in state"<<runningStateInfo_.stateName.c_str()<<"\n"<<termcolor::reset;
 		//ortos::DebugConsole::Write(//ortos::LogLevel::warning, "FSM::ExecuteCommand", "Command \"%s\" cannot be used in state \"%s\"", commandName.c_str(), runningStateInfo_.stateName.c_str());
 
 		return fail;
 	}
 
-	//std::cout<<termcolor::red<<"FSM::ExecuteCommand"<<" | "<<"Command "<<commandName.c_str()<<" is not associated to state "<<runningStateInfo_.stateName.c_str()<<"\n"<<termcolor::reset;
+    std::cout<<termcolor::red<<"FSM::ExecuteCommand"<<" | "<<"Command "<<commandName.c_str()<<" is not associated to state "<<runningStateInfo_.stateName.c_str()<<"\n"<<termcolor::reset;
 	//ortos::DebugConsole::Write(//ortos::LogLevel::error, "FSM::ExecuteCommand", "Command \"%s\" is not associated to state \"%s\"", commandName.c_str(), runningStateInfo_.stateName.c_str());
 	return fail;
 }
@@ -228,13 +228,14 @@ retval FSM::AddCommand(const std::string &commandName, BaseCommand* commandClass
 
 	if (commandFunctionsMap_.count(commandName) > 0) {
 		//ortos::DebugConsole::Write(//ortos::LogLevel::error, "FSM::AddCommand", "A command named \"%s\" already exists in the mapping", commandName.c_str());
+        std::cout << "FSM::AddCommand | A command named \"" << commandName << "\" already exists in the mapping" << std::endl;
 		return fail;
 	}
 	
 	BaseCommandInfo commandInfo;
 	commandInfo.commandClassPtr = commandClassPtr;
 	commandInfo.commandName = commandName;
-	commandFunctionsMap_[commandName] = commandInfo;
+    commandFunctionsMap_[commandName] = commandInfo;
 
 	return ok;
 }
@@ -244,11 +245,13 @@ retval FSM::EnableCommandInState(const std::string &stateName, const std::string
 	//ortos::DebugConsole::Write(//ortos::LogLevel::verbose, "FSM::EnableCommandInState", "%s command \"%s\" in state \"%s\"", allows ? "Enabling" : "Disabling", commandName.c_str(), stateName.c_str());
 
 	if (commandFunctionsMap_.count(commandName) == 0) {
-		//ortos::DebugConsole::Write(//ortos::LogLevel::warning, "FSM::EnableCommandInState", "Command \"%s\" doesn't exists in the mapping", commandName.c_str());
-		return fail;
+        //ortos::DebugConsole::Write(//ortos::LogLevel::warning, "FSM::EnableCommandInState", "Command \"%s\" doesn't exists in the mapping", commandName.c_str());
+        std::cout << "FSM::EnableCommandInState | Command \"" << commandName <<  "\" doesn't exists in the mapping" << std::endl;
+        return fail;
 	}
 	if (stateFunctionsMap_.count(stateName) == 0) {
 		//ortos::DebugConsole::Write(//ortos::LogLevel::warning, "FSM::EnableCommandInState", "State \"%s\" doesn't exists in the mapping", stateName.c_str());
+        std::cout << "FSM::EnableCommandInState | State " << stateName << " doesn't exists in the mapping" << std::endl;
 		return fail;
 	}
 

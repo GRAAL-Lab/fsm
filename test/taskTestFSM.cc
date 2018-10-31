@@ -501,7 +501,7 @@ int main (/* int argc, char *argv[] */) {
 	fsm.EnableTransition("S2", "S1", false);
 	fsm.EnableTransition("S3", "S2", false);
 
-	fsm.EnableCommandInState("S3", "CMD1", true);
+	fsm.EnableCommandInState("S1", "CMD1", true);
 
 	fsm.SetTransitionFunction("S3", "S1", "T1");
 
