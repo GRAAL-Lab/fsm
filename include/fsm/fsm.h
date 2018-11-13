@@ -14,9 +14,9 @@
 #include <vector>
 
 namespace fsm {
-	enum retval {
+    enum retval : int {
+        ok,
 		fail,
-		ok,
 		no_new
 	};
 } // namespace fsm
