@@ -1,4 +1,4 @@
-# RML: Robotic Matematical Library
+# FSM: Finite State Machine Library
 
 # At LEAST 2.8 but newer is better
 cmake_minimum_required(VERSION 3.2 FATAL_ERROR)
@@ -14,7 +14,7 @@ endif()
 option (BUILD_TESTS "Build FSM test suite" OFF)
 
 # Define library. Only source files here!
-project(fsm_project VERSION 0.1 LANGUAGES CXX)
+project(fsm_library VERSION 0.1 LANGUAGES CXX)
 
 add_library(fsm SHARED
     src/fsm.cc
