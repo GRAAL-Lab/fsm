@@ -2,6 +2,7 @@
 
 # At LEAST 2.8 but newer is better
 cmake_minimum_required(VERSION 3.2 FATAL_ERROR)
+project(fsm_library VERSION 1.0 LANGUAGES CXX)
 
 # Must use GNUInstallDirs to install libraries into correct
 # locations on all platforms.
@@ -13,9 +14,6 @@ endif()
 
 option (BUILD_TESTS "Build FSM test suite" OFF)
 
-# Define library. Only source files here!
-project(fsm_library VERSION 0.1 LANGUAGES CXX)
-
 add_library(fsm SHARED
     src/fsm.cc
     src/basetransition.cc
@@ -24,8 +22,6 @@ add_library(fsm SHARED
     src/basecommand.cc
 )
 
-#add_library(youBotModel include/test/youbot_armmodel.cc
-#)
 
 set_target_properties(fsm PROPERTIES LINKER_LANGUAGE CXX)
 
