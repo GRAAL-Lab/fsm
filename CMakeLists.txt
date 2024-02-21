@@ -8,9 +8,14 @@ project(fsm_library VERSION 1.0 LANGUAGES CXX)
 # locations on all platforms.
 include(GNUInstallDirs)
 
-if(NOT CMAKE_CXX_STANDARD)
-  set(CMAKE_CXX_STANDARD 17)
-endif()
+# Default to C++17
+#if(NOT CMAKE_CXX_STANDARD)
+set(CMAKE_CXX_STANDARD 17)
+#endif()
+
+#if(NOT CMAKE_BUILD_TYPE)
+set(CMAKE_BUILD_TYPE RelWithDebInfo)
+#endif()
 
 option (BUILD_TESTS "Build FSM test suite" OFF)
 
