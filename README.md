@@ -11,8 +11,6 @@ This library provides:
 * Support for meta-states
 * Pluggable callbacks for states, transitions, commands, and events
 
----
-
 ## Features
 
 ### State Abstractions
@@ -98,7 +96,6 @@ Implements the main `FSM` class:
   std::priority_queue<BaseEventPriorityKey>    eventQueue_;
   ```
 
-
 ## Example Usage
 
 TBD.
@@ -114,7 +111,7 @@ $ cmake ..
 $ sudo make install
 ```
 
-Then include the headers `fsm.h` anywhere in your project.
+Then include the header `fsm.h` anywhere in your project.
 
 ### License
 
