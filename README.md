@@ -98,52 +98,10 @@ Implements the main `FSM` class:
   std::priority_queue<BaseEventPriorityKey>    eventQueue_;
   ```
 
----
 
 ## Example Usage
 
-### Define a State
-
-```cpp
-class IdleState : public fsm::BaseState {
-public:
-    IdleState() : BaseState("Idle") {}
-
-    void OnEnter() override { std::cout << "Entering Idle\n"; }
-    void OnUpdate() override { std::cout << "Idle...\n"; }
-};
-```
-
-### Define a Transition
-
-```cpp
-class IdleToRun : public fsm::BaseTransition {
-public:
-    IdleToRun() : BaseTransition("Idle", "Run") {}
-
-    bool Check() override {
-        return shouldRun; // your external condition
-    }
-};
-```
-
-### Build an FSM
-
-```cpp
-fsm::FSM machine;
-
-machine.RegisterState(new IdleState());
-machine.RegisterState(new RunState());
-
-machine.RegisterTransition(new IdleToRun());
-
-machine.SetInitialState("Idle");
-
-// main loop
-while (true) {
-    machine.Update();
-}
-```
+TBD.
 
 ## Building
 
