@@ -119,4 +119,4 @@ The software is released under the MIT License, as reported in the [LICENSE.md](
 
 ### Mantainer
 
-This project is mantained by the [GRAAL Laboratory](https://www.graal.dibris.unige.it), University of Genoa (Italy).
+This project is mantained by the [GRAAL Laboratory](https://graal.dibris.unige.it), University of Genoa (Italy).
